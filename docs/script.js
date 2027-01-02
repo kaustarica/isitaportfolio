@@ -52,7 +52,7 @@
   }
   root.querySelector('.copy-email').addEventListener('click', async event => {
     const button = event.currentTarget;
-    const email = 'kaustavdas0208@gmail.com';
+    const email = 'kaustavdas.me@gmail.com';
     try {
       if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(email);
       else {
@@ -81,8 +81,8 @@
     const status = root.querySelector('.form-status');
     if (!name || !email || !subject || !message) { status.textContent = 'Please complete all fields with your details.';return; }
     const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-    const url = `mailto:kaustavdas0208@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    status.textContent = 'Your email app should open with your message ready. Please press Send there. If nothing opens, email kaustavdas0208@gmail.com directly.';
+    const url = `mailto:kaustavdas.me@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    status.textContent = 'Your email app should open with your message ready. Please press Send there. If nothing opens, email kaustavdas.me@gmail.com directly.';
     const handoff = new CustomEvent('portfolio:email-ready', { detail: { url }, cancelable:true });
     if (form.dispatchEvent(handoff)) window.location.href = url;
   }, { signal });
